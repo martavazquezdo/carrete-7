@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9b644">
+  <meta name="robots" content="noindex,nofollow">
+  <title>El carrete pendiente</title>
+  <style>
+    :root{color-scheme:light;--ink:#172a38;--paper:#f8eed9;--yellow:#e9b644;--red:#b34130;--muted:#715c3c}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100svh;display:grid;place-items:center;padding:clamp(16px,5vw,36px);background:#eee5d3;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    main{width:min(100%,440px);border:1.5px solid var(--ink);border-radius:5px;overflow:hidden;background:var(--paper);box-shadow:6px 6px 0 #172a381b}
+    .head{padding:24px 23px 20px;background:var(--yellow);border-bottom:7px solid var(--ink)}
+    .topline{display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:.13em;font-weight:800}
+    .topline span:last-child{border:1px solid var(--ink);padding:4px 7px;letter-spacing:0}
+    h1{font-size:clamp(40px,11vw,62px);font-stretch:condensed;font-weight:900;line-height:.91;letter-spacing:-.06em;margin:19px 0 15px}
+    .film{display:flex;height:70px;margin:17px 0 0;align-items:center;position:relative;overflow:hidden}
+    .can{z-index:1;position:relative;flex:0 0 54px;height:68px;background:linear-gradient(90deg,#26343c,#101c24 20%,#2c3a41 85%,#131f27);border-radius:6px}
+    .can:before{content:"";position:absolute;top:3px;left:14px;right:14px;height:8px;background:#839090;border-radius:20px}
+    .label{position:absolute;inset:17px 0 10px;background:var(--red);color:#fff3dc;display:grid;place-items:center;font-size:24px;font-weight:900}
+    .strip{display:flex;align-items:center;gap:4px;flex:1;height:52px;padding:8px 6px;background:#593b2d;position:relative;overflow:hidden}
+    .strip:before,.strip:after{content:"";position:absolute;left:5px;right:3px;height:4px;background:repeating-linear-gradient(90deg,#eacb8d 0 5px,transparent 5px 10px)}
+    .strip:before{top:2px}.strip:after{bottom:2px}
+    .frame{min-width:31px;flex:1;height:100%;border:1px solid #d7ae77;background:#977049;display:grid;place-items:center;color:#f9e1b4;font-family:Georgia,serif;font-size:19px}
+    .body{padding:23px}
+    .numbers{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 20px;text-align:center;border-bottom:1px solid #c9b797;padding-bottom:15px;gap:5px}
+    .numbers div+div{border-left:1px solid #c9b797}
+    .numbers b{display:block;font-size:29px;font-weight:900;letter-spacing:-.045em;line-height:1}
+    .numbers small{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:5px}
+    p{font-size:16px;line-height:1.42;margin:0 0 12px}
+    #status{margin-top:22px;border:1px solid var(--red);color:var(--red);text-align:center;padding:12px 8px;font-size:12px;letter-spacing:.09em;font-weight:800}
+    #open{display:block;background:var(--ink);color:var(--paper);padding:15px 10px;text-align:center;text-decoration:none;font-weight:800;border-radius:3px;margin-top:18px}
+    #open:hover,#open:focus-visible{background:var(--red)}
+    [hidden]{display:none!important}
+    footer{font-size:11px;text-align:center;color:var(--muted);padding:0 16px 16px;line-height:1.4}
+    @media(max-width:350px){.head,.body{padding:17px}.numbers b{font-size:25px}h1{font-size:40px}}
+  </style>
+</head>
+<body>
+  <main>
+    <header class="head">
+      <div class="topline"><span>07 AMIGAS</span><span>24 EXP / 35 MM</span></div>
+      <h1>EL CARRETE<br>PENDIENTE.</h1>
+      <div class="film" aria-hidden="true">
+        <div class="can"><div class="label">24</div></div>
+        <div class="strip"><span class="frame">?</span><span class="frame">?</span><span class="frame">?</span><span class="frame">?</span><span class="frame">?</span><span class="frame">?</span></div>
+      </div>
+    </header>
+    <section class="body">
+      <div class="numbers" aria-label="Siete carretes, veinticuatro fotos por persona, ciento sesenta y ocho fotos posibles">
+        <div><b>07</b><small>carretes</small></div>
+        <div><b>24</b><small>fotos / persona</small></div>
+        <div><b>168</b><small>fotos posibles</small></div>
+      </div>
+      <div id="pending">
+        <p><strong>Este carrete aún está por estrenar.</strong></p>
+        <p>Cuando volvamos a estar las siete juntas, cada una podrá capturar el reencuentro desde su propio punto de vista.</p>
+        <p>Sin revisar las fotos. Sin buscar la toma perfecta. Las descubriremos juntas después del revelado.</p>
+      </div>
+      <div id="active" hidden>
+        <p><strong>¡El carrete está cargado!</strong></p>
+        <p>Ya puedes empezar a capturar nuestros recuerdos.</p>
+      </div>
+      <div id="status" role="status">PENDIENTE DE ACTIVACIÓN</div>
+      <a id="open" hidden href="#">Abrir la cámara</a>
+    </section>
+    <footer>Una pequeña pausa para volver a disfrutar del momento.</footer>
+  </main>
+  <script>
+    // CUANDO TENGÁIS FECHA: pega entre comillas el enlace de invitación
+    // de POV, Lense u otra cámara compartida. Guarda y publica el cambio.
+    const CAMERA_URL = "";
+    // true: cuando el carrete esté activo, el QR abre directamente la cámara.
+    // false: muestra esta página con el botón «Abrir la cámara».
+    const DIRECT_ACCESS = true;
+    if (CAMERA_URL.trim()) {
+      try {
+        const url = new URL(CAMERA_URL.trim());
+        if (url.protocol !== 'https:') throw new Error('El enlace debe usar HTTPS.');
+        const button = document.getElementById('open');
+        button.href = url.href;
+        button.hidden = false;
+        document.getElementById('pending').hidden = true;
+        document.getElementById('active').hidden = false;
+        document.getElementById('status').hidden = true;
+        if (DIRECT_ACCESS) window.location.replace(url.href);
+      } catch (error) {
+        console.warn('El enlace de la cámara no es válido.', error);
+      }
+    }
+  </script>
+</body>
+</html>
